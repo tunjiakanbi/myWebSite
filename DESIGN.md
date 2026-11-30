@@ -123,6 +123,13 @@ Depth comes from the darker surface colour on the lighter ground.
   Each gold rule is exactly as tall as its text: from the top of the capitals on the first line
   to the bottom of the last line's letters (`flushRules` in `js/app.js` checks whether the last
   line has letters that hang below the baseline).
+- **Projects (home)**: SentinelSOC, GPT-3, Everyday Things, Jottly, in that order. Each section's
+  decorations and arriving scroll colour belong to its position (`#container2` to `#container5`),
+  not to the project, so reordering projects means moving only the content.
+  A project with several links (SentinelSOC) has a short italic lime note above a row of buttons:
+  the main action filled (`.btn--fill`), the rest outlined.
+- **Hosted demos**: built apps live in their own folder (`gpt-3-build/`, `sentinelsoc/`). A Vite
+  build must use `base: './'` so its files load from that folder rather than the site root.
 - **Navigation**: `$darkBlue` bar, brand left, links right from 1366px, menu button below that.
   Pinned to the top of the window. It slides away while scrolling down and returns as soon as the
   visitor scrolls up (4px is enough), so the menu is always one small scroll away. Always shown
@@ -160,7 +167,7 @@ Depth comes from the darker surface colour on the lighter ground.
   one after another, small circles and lines grow slightly. Starts after the intro.
 - All of the above are off for reduced motion, and content is never left hidden if GSAP is missing.
 - Scroll colour (home): each project section arrives in a contrasting palette colour and resolves
-  to its own background as you scroll to it: sea blue, then torqoise, then green. The stylesheet
+  to its own background as you scroll to it: sea blue, then torqoise, then green, then gold. The stylesheet
   colour is always the destination. Only sea blue, green, torqoise and gold may be used as
   starting colours; lime and white make the torqoise titles and gold tech lines unreadable
   mid-change. The change is 65% complete when a section's text first appears.
