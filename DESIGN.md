@@ -126,8 +126,9 @@ Depth comes from the darker surface colour on the lighter ground.
 - **Projects (home)**: SentinelSOC, GPT-3, Everyday Things, Jottly, in that order. Each section's
   decorations and arriving scroll colour belong to its position (`#container2` to `#container5`),
   not to the project, so reordering projects means moving only the content.
-  A project with several links (SentinelSOC) has a short italic lime note above a row of buttons:
-  the main action filled (`.btn--fill`), the rest outlined.
+  A project with several links (SentinelSOC) has a row of buttons: the main action filled
+  (`.btn--fill`), the rest outlined. An optional short italic lime note (`.proj-note`) can sit
+  above them; none is used at the moment.
 - **Hosted demos**: built apps live in their own folder (`gpt-3-build/`, `sentinelsoc/`). A Vite
   build must use `base: './'` so its files load from that folder rather than the site root.
 - **Navigation**: `$darkBlue` bar, brand left, links right from 1366px, menu button below that.

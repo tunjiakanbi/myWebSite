@@ -16,7 +16,7 @@
     <noscript><style>body{visibility:visible !important}</style></noscript>
     <!-- ?v= makes browsers fetch the new file instead of a cached copy. Change it (here and on
          the site's own scripts at the bottom of the page) whenever the CSS or JS changes. -->
-    <link rel="stylesheet" href="css/style.css?v=2026-12-04">
+    <link rel="stylesheet" href="css/style.css?v=2026-12-04.2">
     <link rel="icon" href="images/favicon-48.png" type="image/png" sizes="48x48">
     <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
     <link rel="manifest" href="/manifest.json">
@@ -165,8 +165,8 @@
         <img src="images/torqoise-hatch.svg" alt="" aria-hidden="true" id="torqoise-hatch3">
         <section id="cont0" class="proj-wrap">
             <picture>
-                <!-- a desktop tool: the same landscape screenshot is used on every screen size -->
-                <img class="proj-img" src="images/sentinelsoc-desktop.jpg" width="1584" height="880" alt="SentinelSOC triage console: KPI cards and a severity-sorted alert queue, with the investigation drawer open on a critical Entra ID token replay alert">
+                <source media="(min-width: 576px)" srcset="images/sentinelsoc-desktop.jpg" width="1584" height="880" />
+                <img class="proj-img" src="images/sentinelsoc-mobile.jpg" width="638" height="1250" alt="SentinelSOC triage console: KPI cards and a severity-sorted alert queue, with the investigation drawer open on a critical Entra ID token replay alert (on phones: the KPI cards and the first alerts in the queue)">
             </picture>
             <section class="proj-details">
                 <h2>SentinelSOC</h2>
@@ -183,7 +183,6 @@
                             <li><strong>Accessible, Stateful Interaction:</strong> Built the drawer as a true dialog with Escape-to-close, announced status messages and keyboard-reachable rows, with live KPI and ownership updates after containment.</li>
                         </ul>
                     </div>
-                    <p class="proj-note">Best viewed on a desktop screen.</p>
                     <div class="proj-links">
                         <a href="./sentinelsoc/index.html" target="_blank" rel="noopener" aria-label="Open the SentinelSOC live demo (opens in a new tab)" class="btn btn--fill">Live Demo</a>
                         <a href="https://www.figma.com/proto/5wEbLXbyv3TrxasP3NSnXk/SentinelSOC---Design-System---Triage-UX?page-id=1%3A3&amp;node-id=17-29&amp;p=f&amp;viewport=-383%2C203%2C0.23&amp;t=vuZr2Yc9VGg09sDE-1&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;starting-point-node-id=17%3A29" target="_blank" rel="noopener" aria-label="View the SentinelSOC design in Figma (opens in a new tab)" class="btn">View Design</a>
@@ -300,13 +299,13 @@
     </footer>
     <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.6.0/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.6.0/ScrollTrigger.min.js"></script> -->
-    <script src="js/reveal-fallback.js?v=2026-12-04"></script>
+    <script src="js/reveal-fallback.js?v=2026-12-04.2"></script>
     <!-- GSAP 3.15.1, self-hosted (no CDN). ?v= busts old cached copies when the version changes. -->
     <script src="js/gsap.min.js?v=3.15.1"></script>
     <script src="js/ScrollTrigger.min.js?v=3.15.1"></script>
     <script src="js/SplitText.min.js?v=3.15.1"></script>
     <script src="js/DrawSVGPlugin.min.js?v=3.15.1"></script>
-    <script src="js/app.js?v=2026-12-04"></script>
+    <script src="js/app.js?v=2026-12-04.2"></script>
 </body>
 
 </html>
