@@ -129,6 +129,9 @@ Depth comes from the darker surface colour on the lighter ground.
   A project with several links (SentinelSOC) has a row of buttons: the main action filled
   (`.btn--fill`), the rest outlined. An optional short italic lime note (`.proj-note`) can sit
   above them; none is used at the moment.
+  SentinelSOC's "View Design" opens the Figma prototype for the visitor's screen: phone below
+  600px, tablet 600px to 1099px, desktop above (the app's own breakpoints). The phone and tablet
+  links are `data-href-phone` / `data-href-tablet` attributes on the link; see `js/design-links.js`.
 - **Hosted demos**: built apps live in their own folder (`gpt-3-build/`, `sentinelsoc/`). A Vite
   build must use `base: './'` so its files load from that folder rather than the site root.
 - **Navigation**: `$darkBlue` bar, brand left, links right from 1366px, menu button below that.
