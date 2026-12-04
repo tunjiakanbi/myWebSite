@@ -567,6 +567,10 @@ const REVEAL = {
   // settled well before the project fills the screen (it used to wait until 20% up the screen and
   // take 0.8s, which left a tall empty space on phones, where the screenshot is most of the screen).
   shotStart: "top 96%",
+  // The project right under the hero is reached with a quick scroll (or the Scroll down cue), so a
+  // reveal that starts when it first peeks in is over before it is properly on screen. Its
+  // screenshot waits until this much of the image is showing instead.
+  firstShotStart: "30% bottom",
   shotDuration: 0.45,
   shotDistance: 24,      // phones and tablets: rises this far
   shotSide: 48,          // desktop: slides in this far from the left or right
@@ -600,7 +604,9 @@ function projectReveals() {
           { autoAlpha: 0, x: fromSide, y: desktop ? 0 : REVEAL.shotDistance },
           {
             autoAlpha: 1, x: 0, y: 0, duration: REVEAL.shotDuration, ease: "power2.out", clearProps: "transform",
-            scrollTrigger: { trigger: project, start: REVEAL.shotStart, once: true },
+            scrollTrigger: i === 0
+              ? { trigger: shot, start: REVEAL.firstShotStart, once: true }
+              : { trigger: project, start: REVEAL.shotStart, once: true },
           }
         );
 
