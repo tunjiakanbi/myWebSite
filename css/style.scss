@@ -723,19 +723,23 @@ nav {
       // position: relative;
       // top: -100px;
       z-index: 1;
+      // the screenshot comes after the project's text. Phones and tablets: inset it so the
+      // section colour frames it (wider screens set their own, larger inset below). The inset is
+      // on the <picture>, not the image, so the image's shadow hugs the screenshot itself.
       picture {
+        display: block;
+        padding: 0 clamp(1em, 4vw, 2.5em) 2.5em;
         img.proj-img {
           width: 100%;
           height: auto;
-          // phones and tablets: inset the screenshot so the section colour frames it as it
-          // scrolls in (wider screens set their own, larger inset below)
-          padding: 1em clamp(1em, 4vw, 2.5em) 0;
+          // a soft shadow just below the screenshot lifts it off the section colour
+          box-shadow: 0 14px 32px -10px rgba(10, 0, 32, 0.6), 0 4px 10px rgba(10, 0, 32, 0.25);
         }
       }
     }
     section.proj-details {
       padding: 2em;
-      h2 {
+      h3 {
         // Pirulen is a wide display face: the size scales with the screen so the longest
         // title ("Everyday Things") fits on phones; weight stays 400 (Pirulen has no bold)
         font-family: $pirulen;
@@ -745,7 +749,8 @@ nav {
         color: $torqoise;
         margin-bottom: 0.5em;
       }
-      h3 {
+      // technologies
+      .proj-tech {
         font-family: $font-sans;
         font-weight: 500;
         font-size: 1.5em;
@@ -1419,11 +1424,25 @@ footer {
   :where(body.page-home) {
     .projects {
       section.proj-wrap {
-        // padding: 60px 100px;// needs fixing
+        // divider under the whole project (below its screenshot): a line that app.js draws left
+        // to right (--proj-line 0 -> 1) as the screenshot arrives. Without the animation it is
+        // simply a full line.
+        position: relative;
+        &::after {
+          content: "";
+          position: absolute;
+          left: 8em;
+          right: 8em;
+          bottom: 2em;
+          height: 1px;
+          background: $white;
+          transform: scaleX(var(--proj-line, 1));
+          transform-origin: left center;
+        }
         picture {
+          padding: 0 8em 4em;
           img.proj-img {
             margin: 0 auto;
-            padding: 2em 8em;
           }
         }
         section.proj-details {
@@ -1431,20 +1450,6 @@ footer {
           section.project-content {
             flex-direction: row;
             padding-bottom: 1em;
-            // divider: a line that app.js can draw left to right (--proj-line 0 -> 1) when the
-            // project is revealed. Without the animation it is simply a full line.
-            position: relative;
-            &::after {
-              content: "";
-              position: absolute;
-              left: 0;
-              right: 0;
-              bottom: 0;
-              height: 1px;
-              background: $white;
-              transform: scaleX(var(--proj-line, 1));
-              transform-origin: left center;
-            }
             p {
               width: 60%;
             }
@@ -1457,16 +1462,20 @@ footer {
         }
       }
     }
+    // The decorations beside the projects sit by the screenshot, which is now at the bottom of
+    // each section (under the text), so they are placed from the section's bottom edge: the
+    // screenshot ends 4em above it. That keeps them clear of the text, however long it is.
     #container2 {
+      position: relative;
       :is(img, svg)#white-dots4 {
         position: absolute;
-        top: calc(100vh + 40px);
+        bottom: calc(4em + 40px);
         width: 300px;
         display: block;
       }
       :is(img, svg)#torqoise-hatch3 {
         position: absolute;
-        top: calc(100vh + 40px);
+        bottom: calc(4em + 40px);
         display: block;
         left: calc(100% - 8em);
       }
@@ -1479,12 +1488,12 @@ footer {
         display: block;
         z-index: 0;
         width: 250px;
-        top: 31px;
+        bottom: calc(4em + 42px);
         left: calc(100% - 6.75em);
       }
       :is(img, svg)#torqoise-hatch4 {
         position: absolute;
-        top: 33px;
+        bottom: calc(4em + 40px);
         display: block;
       }
       .proj-wrap {
@@ -1496,13 +1505,13 @@ footer {
       z-index: 1;
       :is(img, svg)#white-dots5 {
         position: absolute;
-        top: 40px;
+        bottom: calc(4em + 40px);
         width: 300px;
         display: block;
       }
       :is(img, svg)#gold-hatch4 {
         position: absolute;
-        top: 97px;
+        bottom: calc(4em + 40px);
         display: block;
         left: calc(100% - 13em);
         transform: rotate(-90deg);
@@ -2417,10 +2426,44 @@ html.nav-hidden nav {
 }
 
 // =============================================================================
+// Home: "Selected Work", the heading over all the projects. Styled like the About page's
+// heading: gold Pirulen with a torqoise rule that app.js draws left to right (--intro-line).
+// =============================================================================
+:where(body.page-home) .projects .projects-intro {
+  padding: 2.5em 2em 0;
+  h2 {
+    font-family: $pirulen;
+    font-weight: 400;
+    font-size: clamp(1.25em, 5vw, 1.75em);
+    line-height: 1.25;
+    color: $gold;
+    text-transform: uppercase;
+    padding-bottom: 0.6em;
+    position: relative;
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: $torqoise;
+      transform: scaleX(var(--intro-line, 1));
+      transform-origin: left center;
+    }
+  }
+}
+@media (min-width: 1024px) {
+  :where(body.page-home) .projects .projects-intro {
+    padding: 4em 8em 0;
+  }
+}
+
+// =============================================================================
 // Home: project text (title, subtitle, technologies, focus area, overview, highlights, button)
 // =============================================================================
 :where(body.page-home) .projects section.proj-wrap section.proj-details {
-  h2 {
+  h3 {
     text-transform: uppercase;
     margin-bottom: 0.2em;
   }
@@ -2509,11 +2552,11 @@ html.nav-hidden nav {
     // left column's items stay together when the highlights are the taller side
     grid-template-rows: repeat(7, auto) 1fr;
     column-gap: 3em;
-    padding-bottom: 4em;
+    padding-bottom: 2.5em;
     > * {
       grid-column: 1;
     }
-    h2 {
+    h3 {
       // keeps "Everyday Things" on one line in the narrower left column (1024px to about 1240px)
       font-size: clamp(1.75em, 2.9vw, 2.25em);
     }
@@ -2521,12 +2564,6 @@ html.nav-hidden nav {
     section.project-content {
       display: contents;
       padding-bottom: 0;
-      // divider under the whole project, drawn by app.js (--proj-line)
-      &::after {
-        left: 8em;
-        right: 8em;
-        bottom: 2em;
-      }
       p.proj-overview {
         grid-column: 1;
         grid-row: 5;

@@ -554,12 +554,14 @@ function flushRules() {
 // ----------------------------------------------------------------- home: project reveals
 // Each project is revealed once, the first time it scrolls into view (it does not replay).
 // These are timed, not tied to the scrollbar, so they never fight the scroll-linked colours.
-//   screenshot  rises from the bottom; on desktop it comes from the left, right, left in turn
+//   "Selected Work" slides in from the left, then its rule draws - style.scss reads --intro-line
+// Then, for each project, in page order (text first, screenshot below it):
 //   title, subtitle, technologies, focus area   slide in from the left, one after another
 //   overview    rises from the bottom
 //   highlights  the label, then each point, rise one after another
 //   button      rises from the bottom
-//   divider     (desktop) draws itself left to right - style.scss reads --proj-line
+//   screenshot  rises from the bottom; on desktop it comes from the left, right, left in turn
+//   divider     (desktop, under the screenshot) draws left to right - style.scss reads --proj-line
 //   decorations beside the project (tall desktop screens) fill in dot by dot / stripe by stripe
 const REVEAL = {
   distance: 40, duration: 0.6, gap: 0.1,
@@ -584,29 +586,28 @@ function projectReveals() {
       if (!context.conditions.motion) return; // reduced motion: everything is simply in place
       const desktop = context.conditions.desktop;
       const ease = "power3.out";
+
+      // "Selected Work": the heading, then the rule under it
+      const intro = document.querySelector(".projects-intro h2");
+      if (intro) {
+        gsap.timeline({ scrollTrigger: { trigger: intro, start: REVEAL.start, once: true } })
+          .fromTo(intro, { autoAlpha: 0, x: -REVEAL.distance }, { autoAlpha: 1, x: 0, duration: REVEAL.duration, ease, clearProps: "transform" }, 0)
+          .fromTo(intro, { "--intro-line": 0 }, { "--intro-line": 1, duration: 0.8, ease: "power2.inOut", clearProps: "--intro-line" }, 0.2);
+      }
+
       projects.forEach((project, i) => {
+        const wrap = project.querySelector(".proj-wrap");
         const shot = project.querySelector("img.proj-img");
         const details = project.querySelector(".proj-details");
-        if (!shot || !details) return;
-        const title = details.querySelector("h2");
-        const tech = details.querySelector("h3");
+        if (!wrap || !shot || !details) return;
+        const title = details.querySelector("h3");
+        const tech = details.querySelector(".proj-tech");
         const content = details.querySelector(".project-content");
         const text = content.querySelector("p");
         // the button - or, for a project with several links, the note and the whole row of buttons
         const button = [content.querySelector(".proj-note"), content.querySelector(".proj-links") || content.querySelector(".btn")].filter(Boolean);
 
-        // 1. screenshot
-        const fromSide = desktop ? (i % 2 === 0 ? -1 : 1) * REVEAL.shotSide : 0;
-        gsap.fromTo(
-          shot,
-          { autoAlpha: 0, x: fromSide, y: desktop ? 0 : REVEAL.shotDistance },
-          {
-            autoAlpha: 1, x: 0, y: 0, duration: REVEAL.shotDuration, ease: "power2.out", clearProps: "transform",
-            scrollTrigger: { trigger: shot, start: REVEAL.shotStart, once: true },
-          }
-        );
-
-        // 2-6. text block
+        // 1-5. text block
         const tl = gsap.timeline({
           defaults: { duration: REVEAL.duration, ease },
           scrollTrigger: { trigger: details, start: REVEAL.start, once: true },
@@ -624,8 +625,18 @@ function projectReveals() {
             // only x/y are cleared, so the button's own hover styles are untouched
             { autoAlpha: 1, x: 0, y: 0, clearProps: "transform" },
             REVEAL.gap * 5
+          );
+
+        // 6. screenshot, below the text; then the divider under it draws
+        const fromSide = desktop ? (i % 2 === 0 ? -1 : 1) * REVEAL.shotSide : 0;
+        gsap.timeline({ scrollTrigger: { trigger: shot, start: REVEAL.shotStart, once: true } })
+          .fromTo(
+            shot,
+            { autoAlpha: 0, x: fromSide, y: desktop ? 0 : REVEAL.shotDistance },
+            { autoAlpha: 1, x: 0, y: 0, duration: REVEAL.shotDuration, ease: "power2.out", clearProps: "transform" },
+            0
           )
-          .fromTo(content, { "--proj-line": 0 }, { "--proj-line": 1, duration: 0.8, ease: "power2.inOut", clearProps: "--proj-line" }, REVEAL.gap * 5);
+          .fromTo(wrap, { "--proj-line": 0 }, { "--proj-line": 1, duration: 0.8, ease: "power2.inOut", clearProps: "--proj-line" }, 0.2);
 
         // decorations beside this project (only laid out on tall desktop screens)
         const decor = gsap.utils.toArray(":scope > img, :scope > svg", project).filter((el) => el.getClientRects().length > 0);

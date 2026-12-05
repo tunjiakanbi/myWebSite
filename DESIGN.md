@@ -123,7 +123,12 @@ Depth comes from the darker surface colour on the lighter ground.
   Each gold rule is exactly as tall as its text: from the top of the capitals on the first line
   to the bottom of the last line's letters (`flushRules` in `js/app.js` checks whether the last
   line has letters that hang below the baseline).
-- **Projects (home)**: SentinelSOC, WeatherApp, GPT-3, Everyday Things, Jottly, in that order.
+- **Projects (home)**: under the heading "Selected Work" (an h2, gold Pirulen with a torqoise rule,
+  like the About heading). SentinelSOC, WeatherApp, GPT-3, Everyday Things, Jottly, in that order.
+  Each project shows its text first (title h3, subtitle, technologies, focus area, overview,
+  highlights, buttons), then its screenshot, which has a soft shadow. On desktop a white divider
+  under the screenshot separates one project from the next. The decorations beside a project
+  are placed from the section's bottom edge, so they stay beside the screenshot.
   Each section's decorations and arriving scroll colour belong to its position (`#container2` to
   `#container6`), not to the project, so reordering projects means moving only the content.
   A project with several links (SentinelSOC, WeatherApp) has a row of buttons: the main action filled

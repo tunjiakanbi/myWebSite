@@ -626,15 +626,19 @@ nav div#desktop-nav {
 :where(body.page-home) .projects section.proj-wrap {
   z-index: 1;
 }
+:where(body.page-home) .projects section.proj-wrap picture {
+  display: block;
+  padding: 0 clamp(1em, 4vw, 2.5em) 2.5em;
+}
 :where(body.page-home) .projects section.proj-wrap picture img.proj-img {
   width: 100%;
   height: auto;
-  padding: 1em clamp(1em, 4vw, 2.5em) 0;
+  box-shadow: 0 14px 32px -10px rgba(10, 0, 32, 0.6), 0 4px 10px rgba(10, 0, 32, 0.25);
 }
 :where(body.page-home) .projects section.proj-details {
   padding: 2em;
 }
-:where(body.page-home) .projects section.proj-details h2 {
+:where(body.page-home) .projects section.proj-details h3 {
   font-family: pirulen;
   font-weight: 400;
   font-size: clamp(1.4em, 6vw, 2.25em);
@@ -642,7 +646,7 @@ nav div#desktop-nav {
   color: #66d6d4;
   margin-bottom: 0.5em;
 }
-:where(body.page-home) .projects section.proj-details h3 {
+:where(body.page-home) .projects section.proj-details .proj-tech {
   font-family: "Outfit", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   font-weight: 500;
   font-size: 1.5em;
@@ -1193,9 +1197,25 @@ footer #copyright {
   }
 }
 @media (min-width: 1024px) {
+  :where(body.page-home) .projects section.proj-wrap {
+    position: relative;
+  }
+  :where(body.page-home) .projects section.proj-wrap::after {
+    content: "";
+    position: absolute;
+    left: 8em;
+    right: 8em;
+    bottom: 2em;
+    height: 1px;
+    background: #fff;
+    transform: scaleX(var(--proj-line, 1));
+    transform-origin: left center;
+  }
+  :where(body.page-home) .projects section.proj-wrap picture {
+    padding: 0 8em 4em;
+  }
   :where(body.page-home) .projects section.proj-wrap picture img.proj-img {
     margin: 0 auto;
-    padding: 2em 8em;
   }
   :where(body.page-home) .projects section.proj-wrap section.proj-details {
     padding: 2em 8em;
@@ -1203,18 +1223,6 @@ footer #copyright {
   :where(body.page-home) .projects section.proj-wrap section.proj-details section.project-content {
     flex-direction: row;
     padding-bottom: 1em;
-    position: relative;
-  }
-  :where(body.page-home) .projects section.proj-wrap section.proj-details section.project-content::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 1px;
-    background: #fff;
-    transform: scaleX(var(--proj-line, 1));
-    transform-origin: left center;
   }
   :where(body.page-home) .projects section.proj-wrap section.proj-details section.project-content p {
     width: 60%;
@@ -1224,15 +1232,18 @@ footer #copyright {
     flex: 0 0 auto;
     margin: 0 0 0 3em;
   }
+  :where(body.page-home) #container2 {
+    position: relative;
+  }
   :where(body.page-home) #container2 :is(img, svg)#white-dots4 {
     position: absolute;
-    top: calc(100vh + 40px);
+    bottom: calc(4em + 40px);
     width: 300px;
     display: block;
   }
   :where(body.page-home) #container2 :is(img, svg)#torqoise-hatch3 {
     position: absolute;
-    top: calc(100vh + 40px);
+    bottom: calc(4em + 40px);
     display: block;
     left: calc(100% - 8em);
   }
@@ -1245,12 +1256,12 @@ footer #copyright {
     display: block;
     z-index: 0;
     width: 250px;
-    top: 31px;
+    bottom: calc(4em + 42px);
     left: calc(100% - 6.75em);
   }
   :where(body.page-home) #container3 :is(img, svg)#torqoise-hatch4 {
     position: absolute;
-    top: 33px;
+    bottom: calc(4em + 40px);
     display: block;
   }
   :where(body.page-home) #container3 .proj-wrap {
@@ -1262,13 +1273,13 @@ footer #copyright {
   }
   :where(body.page-home) #container4 :is(img, svg)#white-dots5 {
     position: absolute;
-    top: 40px;
+    bottom: calc(4em + 40px);
     width: 300px;
     display: block;
   }
   :where(body.page-home) #container4 :is(img, svg)#gold-hatch4 {
     position: absolute;
-    top: 97px;
+    bottom: calc(4em + 40px);
     display: block;
     left: calc(100% - 13em);
     transform: rotate(-90deg);
@@ -2051,7 +2062,37 @@ html.nav-hidden nav {
   vector-effect: non-scaling-stroke;
 }
 
-:where(body.page-home) .projects section.proj-wrap section.proj-details h2 {
+:where(body.page-home) .projects .projects-intro {
+  padding: 2.5em 2em 0;
+}
+:where(body.page-home) .projects .projects-intro h2 {
+  font-family: pirulen;
+  font-weight: 400;
+  font-size: clamp(1.25em, 5vw, 1.75em);
+  line-height: 1.25;
+  color: #c4b900;
+  text-transform: uppercase;
+  padding-bottom: 0.6em;
+  position: relative;
+}
+:where(body.page-home) .projects .projects-intro h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: #66d6d4;
+  transform: scaleX(var(--intro-line, 1));
+  transform-origin: left center;
+}
+@media (min-width: 1024px) {
+  :where(body.page-home) .projects .projects-intro {
+    padding: 4em 8em 0;
+  }
+}
+
+:where(body.page-home) .projects section.proj-wrap section.proj-details h3 {
   text-transform: uppercase;
   margin-bottom: 0.2em;
 }
@@ -2125,22 +2166,17 @@ html.nav-hidden nav {
     grid-template-rows: repeat(7, auto) 1fr;
     -moz-column-gap: 3em;
          column-gap: 3em;
-    padding-bottom: 4em;
+    padding-bottom: 2.5em;
   }
   :where(body.page-home) .projects section.proj-wrap section.proj-details > * {
     grid-column: 1;
   }
-  :where(body.page-home) .projects section.proj-wrap section.proj-details h2 {
+  :where(body.page-home) .projects section.proj-wrap section.proj-details h3 {
     font-size: clamp(1.75em, 2.9vw, 2.25em);
   }
   :where(body.page-home) .projects section.proj-wrap section.proj-details section.project-content {
     display: contents;
     padding-bottom: 0;
-  }
-  :where(body.page-home) .projects section.proj-wrap section.proj-details section.project-content::after {
-    left: 8em;
-    right: 8em;
-    bottom: 2em;
   }
   :where(body.page-home) .projects section.proj-wrap section.proj-details section.project-content p.proj-overview {
     grid-column: 1;
