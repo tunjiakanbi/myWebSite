@@ -427,9 +427,10 @@ function heroIntro() {
 //     size, whatever the height of the project image - and it finishes a little further on.
 const SECTION_COLORS = [
   { section: "#container2.projects", from: "#64a7e9" }, // hero -> SentinelSOC          ($seaBlue)
-  { section: "#container3.projects", from: "#66d6d4" }, // SentinelSOC -> GPT-3         ($torqoise)
-  { section: "#container4.projects", from: "#66a293" }, // GPT-3 -> Everyday Things     ($green)
-  { section: "#container5.projects", from: "#c4b900" }, // Everyday Things -> Jottly    ($gold)
+  { section: "#container3.projects", from: "#66d6d4" }, // SentinelSOC -> WeatherApp    ($torqoise)
+  { section: "#container4.projects", from: "#66a293" }, // WeatherApp -> GPT-3          ($green)
+  { section: "#container5.projects", from: "#c4b900" }, // GPT-3 -> Everyday Things     ($gold)
+  { section: "#container6.projects", from: "#64a7e9" }, // Everyday Things -> Jottly    ($seaBlue)
 ];
 const SECTION_COLOR_AT_TEXT = 0.65; // 0.65 = 65% changed when the text scrolls into view (raise for a quicker change)
 
