@@ -564,14 +564,11 @@ function flushRules() {
 const REVEAL = {
   distance: 40, duration: 0.6, gap: 0.1,
   start: "top 85%",      // text block: begins when its top is 15% up the screen
-  // The screenshot begins as soon as the project's top edge appears, and is quick, so it has
-  // settled well before the project fills the screen (it used to wait until 20% up the screen and
-  // take 0.8s, which left a tall empty space on phones, where the screenshot is most of the screen).
-  shotStart: "top 96%",
-  // The project right under the hero is reached with a quick scroll (or the Scroll down cue), so a
-  // reveal that starts when it first peeks in is over before it is properly on screen. Its
-  // screenshot waits until this much of the image is showing instead.
-  firstShotStart: "30% bottom",
+  // Each screenshot waits until this much of the image is showing, so its fade is seen. (It used
+  // to start as soon as the project's top edge peeked in, and was over before the image was
+  // properly on screen. Before that it waited until 20% up the screen and took 0.8s, which left a
+  // tall empty space on phones.)
+  shotStart: "30% bottom",
   shotDuration: 0.45,
   shotDistance: 24,      // phones and tablets: rises this far
   shotSide: 48,          // desktop: slides in this far from the left or right
@@ -598,16 +595,14 @@ function projectReveals() {
         // the button - or, for a project with several links, the note and the whole row of buttons
         const button = [content.querySelector(".proj-note"), content.querySelector(".proj-links") || content.querySelector(".btn")].filter(Boolean);
 
-        // 1. screenshot (its wrapper is the trigger: the screenshot itself is moved)
+        // 1. screenshot
         const fromSide = desktop ? (i % 2 === 0 ? -1 : 1) * REVEAL.shotSide : 0;
         gsap.fromTo(
           shot,
           { autoAlpha: 0, x: fromSide, y: desktop ? 0 : REVEAL.shotDistance },
           {
             autoAlpha: 1, x: 0, y: 0, duration: REVEAL.shotDuration, ease: "power2.out", clearProps: "transform",
-            scrollTrigger: i === 0
-              ? { trigger: shot, start: REVEAL.firstShotStart, once: true }
-              : { trigger: project, start: REVEAL.shotStart, once: true },
+            scrollTrigger: { trigger: shot, start: REVEAL.shotStart, once: true },
           }
         );
 
