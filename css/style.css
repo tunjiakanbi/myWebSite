@@ -2086,12 +2086,12 @@ html.nav-hidden nav {
   transform: scaleX(var(--intro-line, 1));
   transform-origin: left center;
 }
+
 @media (min-width: 1024px) {
   :where(body.page-home) .projects .projects-intro {
     padding: 4em 8em 0;
   }
 }
-
 :where(body.page-home) .projects section.proj-wrap section.proj-details h3 {
   text-transform: uppercase;
   margin-bottom: 0.2em;
