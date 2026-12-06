@@ -1,9 +1,11 @@
 /*
  * Reveal-the-page safety net (all pages)
  * --------------------------------------
- * Every page starts hidden (CSS: body { visibility: hidden }) and GSAP, loaded from a CDN, reveals it.
- * If that script is blocked, offline or slow to fail, the page would stay blank. Once the page has
- * finished loading, give GSAP a moment, then reveal the page anyway.
+ * Every page starts hidden (CSS: body { visibility: hidden }) and app.js reveals it with GSAP as soon
+ * as the scripts at the end of the page run. If GSAP or app.js fails to load or throws, the page
+ * would stay blank. All the page's scripts have run by DOMContentLoaded, so a second after that,
+ * reveal the page anyway if it is still hidden. (This used to wait for every image to finish
+ * loading, which on a slow connection could leave the page blank for a long time.)
  */
 (function () {
   "use strict";
@@ -12,7 +14,9 @@
       document.body.style.visibility = "visible";
     }
   }
-  window.addEventListener("load", function () {
-    window.setTimeout(reveal, 2500);
-  });
+  function soon() {
+    window.setTimeout(reveal, 1000);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", soon);
+  else soon();
 })();

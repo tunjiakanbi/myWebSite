@@ -1791,6 +1791,9 @@ html {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+  // never seen, but contrast checkers (WAVE) still test it: give it a colour pair that passes
+  color: #fff;
+  background: #000;
 }
 
 // first tab stop on every page
