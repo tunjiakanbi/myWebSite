@@ -333,9 +333,12 @@ function heroIntro() {
       const heroHasColor = heroStyle && !/^rgba\(0, 0, 0, 0\)$|^transparent$/.test(heroStyle.backgroundColor);
       if (heroHasColor) tl.from(hero, { backgroundColor: "#170046", duration: 1.2, ease: "power2.inOut" }, 0);
 
-      // 1. roles: each title is revealed once, letter by letter, then stays readable
+      // 1. roles: each title is revealed once, letter by letter, then stays readable.
+      // aria: "none" stops SplitText adding aria-label to each <p> (not allowed on a plain
+      // paragraph). Screen readers skip the visual titles (aria-hidden in index.html) and read
+      // the page's hidden <h1>, which names the same three roles.
       roles.forEach((heading, i) => {
-        const split = SplitText.create(heading, { type: "words, chars" });
+        const split = SplitText.create(heading, { type: "words, chars", aria: "none" });
         tl.from(split.chars, { autoAlpha: 0, yPercent: 50, duration: 0.45, stagger: 0.02 }, "roles+=" + i * 0.28);
       });
 
