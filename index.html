@@ -38,7 +38,7 @@
     <noscript><style>body{visibility:visible !important}</style></noscript>
     <!-- ?v= makes browsers fetch the new file instead of a cached copy. Change it (here and on
          the site's own scripts at the bottom of the page) whenever the CSS or JS changes. -->
-    <link rel="stylesheet" href="css/style.css?v=2026-12-06.1">
+    <link rel="stylesheet" href="css/style.css?v=2026-12-07.1">
     <link rel="icon" href="images/favicon-48.png" type="image/png" sizes="48x48">
     <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
     <link rel="manifest" href="/manifest.json">
@@ -191,6 +191,42 @@
         <img src="images/torqoise-hatch.svg" alt="" aria-hidden="true" id="torqoise-hatch3">
         <section id="cont0" class="proj-wrap">
             <section class="proj-details">
+                <h3>dsgnkrft Studio</h3>
+                <p class="proj-subtitle">Apparel Mockup Customizer</p>
+                <p class="proj-tech">React, TypeScript, Tailwind CSS, Postgres, Vercel Blob, Figma</p>
+                <p class="proj-focus"><span class="proj-label">Focus Area</span> Design Systems, Product Configurator UX &amp; Print-Ready Output</p>
+                <section class="project-content">
+                    <p class="proj-overview">Designed in Figma and built in React and TypeScript, a print-on-demand studio where customers pick a fabric colourway, place preset or uploaded artwork inside a 12 &times; 16 in print area, check print readiness at 300 DPI, save their designs and send print specs to a production queue.</p>
+                    <div class="proj-highlights">
+                        <h4 class="proj-label">Engineering &amp; UI Highlights</h4>
+                        <ul>
+                            <li><strong>Figma-to-Code Design System:</strong> Mapped the Figma file's variables, components and screens one-to-one to Tailwind CSS tokens and React components, with dedicated phone, tablet and desktop layouts taken from the responsive designs.</li>
+                            <li><strong>Live Print Readiness:</strong> Calculated effective DPI and a safe-area check as artwork is scaled and moved, and built the print queue so the server writes each spec from the saved design, and a job with print problems can't be marked ready.</li>
+                            <li><strong>Secure Uploads &amp; Private Data:</strong> Sent artwork straight from the browser to Vercel Blob, checked each file's real type and size on the server, and gave every visitor a private Postgres sandbox that clears itself after 14 days without a visit.</li>
+                        </ul>
+                    </div>
+                    <div class="proj-links">
+                        <a href="https://dsgnkrft-studio.vercel.app" target="_blank" rel="noopener" aria-label="Open the dsgnkrft Studio live demo (opens in a new tab)" class="btn btn--fill">Live Demo</a>
+                        <!-- opens the Figma prototype for the visitor's screen size (the app's own breakpoints): see js/design-links.js -->
+                        <a href="https://www.figma.com/proto/xq9sopeXTvPjA1gCMwh5OZ/dsgnkrft-Studio-%E2%80%94-Design-System-%26-Prototype?page-id=1%3A3&amp;node-id=52-1954&amp;starting-point-node-id=52%3A1954&amp;scaling=scale-down&amp;content-scaling=fixed" target="_blank" rel="noopener" aria-label="View the dsgnkrft Studio desktop design in Figma (opens in a new tab)" class="btn"
+                           data-phone-max="767" data-tablet-max="1023"
+                           data-href-tablet="https://www.figma.com/proto/xq9sopeXTvPjA1gCMwh5OZ/dsgnkrft-Studio-%E2%80%94-Design-System-%26-Prototype?page-id=55%3A2260&amp;node-id=55-3263&amp;starting-point-node-id=55%3A3263&amp;scaling=scale-down&amp;content-scaling=fixed" data-label-tablet="View the dsgnkrft Studio tablet design in Figma (opens in a new tab)"
+                           data-href-phone="https://www.figma.com/proto/xq9sopeXTvPjA1gCMwh5OZ/dsgnkrft-Studio-%E2%80%94-Design-System-%26-Prototype?page-id=55%3A2260&amp;node-id=55-2941&amp;starting-point-node-id=55%3A2941&amp;scaling=scale-down&amp;content-scaling=fixed" data-label-phone="View the dsgnkrft Studio phone design in Figma (opens in a new tab)">View Design</a>
+                        <a href="https://github.com/tunjiakanbi/dsgnkrft-studio" target="_blank" rel="noopener" aria-label="View the dsgnkrft Studio source code on GitHub (opens in a new tab)" class="btn">View Code</a>
+                    </div>
+                </section>
+            </section>
+            <picture>
+                <source media="(min-width: 576px)" srcset="images/dsgnkrft-desktop.jpg" width="1600" height="1000" />
+                <img class="proj-img" src="images/dsgnkrft-mobile.jpg" width="638" height="1250" alt="dsgnkrft Studio: a black tee with artwork in the print area, colour swatches and print specs">
+            </picture>
+        </section>
+    </div>
+    <div id="container3" class="projects">
+        <img src="images/torqoise-hatch.svg" alt="" aria-hidden="true" id="torqoise-hatch4">
+        <img src="images/gold-dots.svg" alt="" aria-hidden="true" id="gold-dots3">
+        <section id="cont1" class="proj-wrap">
+            <section class="proj-details">
                 <h3>SentinelSOC</h3>
                 <p class="proj-subtitle">SOC Alert Triage Console</p>
                 <p class="proj-tech">React, TypeScript, Tailwind CSS, Postgres, Figma</p>
@@ -220,11 +256,12 @@
                 <img class="proj-img" src="images/sentinelsoc-mobile.jpg" width="638" height="1250" alt="SentinelSOC console: KPI cards, alert queue and investigation drawer">
             </picture>
         </section>
+        <!-- <img src="images/torqoise-hatch.svg" alt="" aria-hidden="true" id="torqoise-hatch3"> -->
     </div>
-    <div id="container3" class="projects">
-        <img src="images/torqoise-hatch.svg" alt="" aria-hidden="true" id="torqoise-hatch4">
-        <img src="images/gold-dots.svg" alt="" aria-hidden="true" id="gold-dots3">
-        <section id="cont1" class="proj-wrap">
+    <div id="container4" class="projects">
+        <img src="images/white-dots.svg" alt="" aria-hidden="true" id="white-dots5">
+        <img src="images/gold-hatch.svg" alt="" aria-hidden="true" id="gold-hatch4">
+        <section class="proj-wrap">
             <section class="proj-details">
                 <h3>WeatherApp</h3>
                 <p class="proj-subtitle">Responsive Weather Dashboard</p>
@@ -252,11 +289,8 @@
                 <img class="proj-img" src="images/weatherapp-mobile.jpg" width="638" height="1250" alt="WeatherApp dashboard: city search, current conditions and 8-day forecast">
             </picture>
         </section>
-        <!-- <img src="images/torqoise-hatch.svg" alt="" aria-hidden="true" id="torqoise-hatch3"> -->
     </div>
-    <div id="container4" class="projects">
-        <img src="images/white-dots.svg" alt="" aria-hidden="true" id="white-dots5">
-        <img src="images/gold-hatch.svg" alt="" aria-hidden="true" id="gold-hatch4">
+    <div id="container5" class="projects">
         <section class="proj-wrap">
             <section class="proj-details">
                 <h3>GPT-3</h3>
@@ -282,7 +316,7 @@
             </picture>
         </section>
     </div>
-    <div id="container5" class="projects">
+    <div id="container6" class="projects">
         <section class="proj-wrap">
             <section class="proj-details">
                 <h3>Everyday Things</h3>
@@ -308,7 +342,7 @@
             </picture>
         </section>
     </div>
-    <div id="container6" class="projects">
+    <div id="container7" class="projects">
         <section class="proj-wrap">
             <section class="proj-details">
                 <h3>Jottly</h3>
@@ -358,14 +392,14 @@
     </footer>
     <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.6.0/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.6.0/ScrollTrigger.min.js"></script> -->
-    <script src="js/reveal-fallback.js?v=2026-12-06.1"></script>
-    <script src="js/design-links.js?v=2026-12-06.1"></script>
+    <script src="js/reveal-fallback.js?v=2026-12-07.1"></script>
+    <script src="js/design-links.js?v=2026-12-07.1"></script>
     <!-- GSAP 3.15.1, self-hosted (no CDN). ?v= busts old cached copies when the version changes. -->
     <script src="js/gsap.min.js?v=3.15.1"></script>
     <script src="js/ScrollTrigger.min.js?v=3.15.1"></script>
     <script src="js/SplitText.min.js?v=3.15.1"></script>
     <script src="js/DrawSVGPlugin.min.js?v=3.15.1"></script>
-    <script src="js/app.js?v=2026-12-06.1"></script>
+    <script src="js/app.js?v=2026-12-07.1"></script>
 </body>
 
 </html>

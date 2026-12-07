@@ -124,23 +124,27 @@ Depth comes from the darker surface colour on the lighter ground.
   to the bottom of the last line's letters (`flushRules` in `js/app.js` checks whether the last
   line has letters that hang below the baseline).
 - **Projects (home)**: under the heading "Selected Work" (an h2, gold Pirulen with a torqoise rule,
-  like the About heading). SentinelSOC, WeatherApp, GPT-3, Everyday Things, Jottly, in that order.
+  like the About heading). dsgnkrft Studio, SentinelSOC, WeatherApp, GPT-3, Everyday Things, Jottly, in that order
+  (most complex first).
   Each project shows its text first (title h3, subtitle, technologies, focus area, overview,
   highlights, buttons), then its screenshot, which has a soft shadow. On desktop a white divider
   under the screenshot separates one project from the next. The decorations beside a project
   are placed from the section's bottom edge, so they stay beside the screenshot.
   Each section's decorations and arriving scroll colour belong to its position (`#container2` to
-  `#container6`), not to the project, so reordering projects means moving only the content.
+  `#container7`), not to the project, so reordering projects means moving only the content.
   A project with several links (SentinelSOC, WeatherApp) has a row of buttons: the main action filled
   (`.btn--fill`), the rest outlined. An optional short italic lime note (`.proj-note`) can sit
   above them; none is used at the moment.
-  SentinelSOC's "View Design" opens the Figma prototype for the visitor's screen: phone below
-  600px, tablet 600px to 1099px, desktop above (the app's own breakpoints). The phone and tablet
-  links are `data-href-phone` / `data-href-tablet` attributes on the link; see `js/design-links.js`.
+  The "View Design" buttons of SentinelSOC and dsgnkrft Studio open the Figma prototype for the
+  visitor's screen, using each app's own breakpoints: SentinelSOC phone below 600px, tablet to
+  1099px; dsgnkrft Studio phone below 768px, tablet to 1023px (`data-phone-max` /
+  `data-tablet-max` on the link). The phone and tablet links are `data-href-phone` /
+  `data-href-tablet` attributes; see `js/design-links.js`.
 - **Hosted demos**: static builds live in their own folder (`gpt-3-build/`). A Vite build must
   use `base: './'` so its files load from that folder rather than the site root.
   Apps that need a server stay on Vercel, and their Live Demo links there: WeatherApp (private
-  API key) and SentinelSOC (Postgres API). WeatherApp's View Design opens the same Figma file on every screen.
+  API key), SentinelSOC (Postgres API) and dsgnkrft Studio (Postgres and Vercel Blob).
+  WeatherApp's View Design opens the same Figma file on every screen.
 - **Navigation**: `$darkBlue` bar, brand left, links right from 1366px, menu button below that.
   Pinned to the top of the window. It slides away while scrolling down and returns as soon as the
   visitor scrolls up (4px is enough), so the menu is always one small scroll away. Always shown
