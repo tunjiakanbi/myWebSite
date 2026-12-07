@@ -137,10 +137,11 @@ Depth comes from the darker surface colour on the lighter ground.
   SentinelSOC's "View Design" opens the Figma prototype for the visitor's screen: phone below
   600px, tablet 600px to 1099px, desktop above (the app's own breakpoints). The phone and tablet
   links are `data-href-phone` / `data-href-tablet` attributes on the link; see `js/design-links.js`.
-- **Hosted demos**: built apps live in their own folder (`gpt-3-build/`, `sentinelsoc/`). A Vite
-  build must use `base: './'` so its files load from that folder rather than the site root.
-  An app that needs a server (WeatherApp's private API key) stays on Vercel, and its Live Demo
-  links there. WeatherApp's View Design opens the same Figma file on every screen.
+- **Hosted demos**: static builds live in their own folder (`gpt-3-build/`). A Vite build must
+  use `base: './'` so its files load from that folder rather than the site root.
+  Apps that need a server stay on Vercel, and their Live Demo links there: WeatherApp (private
+  API key) and SentinelSOC (Postgres API). `sentinelsoc/index.html` is now only a redirect to
+  the Vercel app, so old links keep working. WeatherApp's View Design opens the same Figma file on every screen.
 - **Navigation**: `$darkBlue` bar, brand left, links right from 1366px, menu button below that.
   Pinned to the top of the window. It slides away while scrolling down and returns as soon as the
   visitor scrolls up (4px is enough), so the menu is always one small scroll away. Always shown

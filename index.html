@@ -38,7 +38,7 @@
     <noscript><style>body{visibility:visible !important}</style></noscript>
     <!-- ?v= makes browsers fetch the new file instead of a cached copy. Change it (here and on
          the site's own scripts at the bottom of the page) whenever the CSS or JS changes. -->
-    <link rel="stylesheet" href="css/style.css?v=2026-12-05.5">
+    <link rel="stylesheet" href="css/style.css?v=2026-12-06.1">
     <link rel="icon" href="images/favicon-48.png" type="image/png" sizes="48x48">
     <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
     <link rel="manifest" href="/manifest.json">
@@ -193,20 +193,20 @@
             <section class="proj-details">
                 <h3>SentinelSOC</h3>
                 <p class="proj-subtitle">SOC Alert Triage Console</p>
-                <p class="proj-tech">React, TypeScript, Vite, Figma</p>
+                <p class="proj-tech">React, TypeScript, Tailwind CSS, Postgres, Figma</p>
                 <p class="proj-focus"><span class="proj-label">Focus Area</span> Design Systems, Triage UX &amp; Accessible Interaction</p>
                 <section class="project-content">
-                    <p class="proj-overview">Designed in Figma and built in React and TypeScript, a Security Operations Center console that brings SLA metrics, a severity-sorted alert queue, investigation telemetry and one-step containment into a single view, to cut mean time to triage and alert fatigue.</p>
+                    <p class="proj-overview">Designed in Figma and built in React and TypeScript on a Postgres-backed API, a Security Operations Center console that brings SLA metrics, a severity-sorted alert queue, investigation telemetry and one-step containment into a single view, to cut mean time to triage and alert fatigue.</p>
                     <div class="proj-highlights">
                         <h4 class="proj-label">Engineering &amp; UI Highlights</h4>
                         <ul>
-                            <li><strong>Figma-to-Code Design System:</strong> Translated a tokenized dark-mode design system from Figma into CSS custom properties and reusable React components, keeping colour, spacing and type consistent between design and build.</li>
-                            <li><strong>Triage-First Workflow:</strong> Designed a severity-sorted queue with MITRE ATT&amp;CK tactic tags and a slide-over investigation drawer showing KQL telemetry, so analysts can assess, assign and contain an alert without leaving the queue.</li>
-                            <li><strong>Accessible, Stateful Interaction:</strong> Built the drawer as a true dialog with Escape-to-close, announced status messages and keyboard-reachable rows, with live KPI and ownership updates after containment.</li>
+                            <li><strong>Figma-to-Code Design System:</strong> Translated a tokenized dark-mode design system from Figma into a Tailwind CSS theme limited to the design's own colours and type, with container queries that turn the queue from a table into cards on narrow screens.</li>
+                            <li><strong>Live, Private Demo Data:</strong> Built a Postgres API on Vercel and Neon that gives every visitor a private 24-hour sandbox: assignments and containment survive a reload, new alerts arrive while the page is open, and the KPIs are calculated from the data.</li>
+                            <li><strong>Accessible Triage Workflow:</strong> Designed a severity-sorted queue with MITRE ATT&amp;CK tags and a modal investigation drawer with KQL telemetry and an activity timeline, fully usable by keyboard and screen reader and checked against WCAG 2.2 AA.</li>
                         </ul>
                     </div>
                     <div class="proj-links">
-                        <a href="./sentinelsoc/index.html" target="_blank" rel="noopener" aria-label="Open the SentinelSOC live demo (opens in a new tab)" class="btn btn--fill">Live Demo</a>
+                        <a href="https://sentinelsoc-three.vercel.app" target="_blank" rel="noopener" aria-label="Open the SentinelSOC live demo (opens in a new tab)" class="btn btn--fill">Live Demo</a>
                         <!-- opens the Figma prototype for the visitor's screen size: see js/design-links.js -->
                         <a href="https://www.figma.com/proto/5wEbLXbyv3TrxasP3NSnXk/SentinelSOC---Design-System---Triage-UX?page-id=1%3A3&amp;node-id=17-29&amp;p=f&amp;viewport=-383%2C203%2C0.23&amp;t=vuZr2Yc9VGg09sDE-1&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;starting-point-node-id=17%3A29" target="_blank" rel="noopener" aria-label="View the SentinelSOC desktop design in Figma (opens in a new tab)" class="btn"
                            data-href-tablet="https://www.figma.com/proto/5wEbLXbyv3TrxasP3NSnXk/SentinelSOC---Design-System---Triage-UX?node-id=147-247&amp;viewport=-4366%2C61%2C0.58&amp;t=4BQn4dAjANcVWs4w-1&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;starting-point-node-id=147%3A242&amp;show-proto-sidebar=1&amp;page-id=1%3A3" data-label-tablet="View the SentinelSOC tablet design in Figma (opens in a new tab)"
@@ -216,7 +216,7 @@
                 </section>
             </section>
             <picture>
-                <source media="(min-width: 576px)" srcset="images/sentinelsoc-desktop.jpg" width="1584" height="880" />
+                <source media="(min-width: 576px)" srcset="images/sentinelsoc-desktop.jpg" width="1600" height="1000" />
                 <img class="proj-img" src="images/sentinelsoc-mobile.jpg" width="638" height="1250" alt="SentinelSOC console: KPI cards, alert queue and investigation drawer">
             </picture>
         </section>
@@ -358,14 +358,14 @@
     </footer>
     <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.6.0/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.6.0/ScrollTrigger.min.js"></script> -->
-    <script src="js/reveal-fallback.js?v=2026-12-05.5"></script>
-    <script src="js/design-links.js?v=2026-12-05.5"></script>
+    <script src="js/reveal-fallback.js?v=2026-12-06.1"></script>
+    <script src="js/design-links.js?v=2026-12-06.1"></script>
     <!-- GSAP 3.15.1, self-hosted (no CDN). ?v= busts old cached copies when the version changes. -->
     <script src="js/gsap.min.js?v=3.15.1"></script>
     <script src="js/ScrollTrigger.min.js?v=3.15.1"></script>
     <script src="js/SplitText.min.js?v=3.15.1"></script>
     <script src="js/DrawSVGPlugin.min.js?v=3.15.1"></script>
-    <script src="js/app.js?v=2026-12-05.5"></script>
+    <script src="js/app.js?v=2026-12-06.1"></script>
 </body>
 
 </html>
