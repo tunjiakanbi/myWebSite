@@ -140,8 +140,7 @@ Depth comes from the darker surface colour on the lighter ground.
 - **Hosted demos**: static builds live in their own folder (`gpt-3-build/`). A Vite build must
   use `base: './'` so its files load from that folder rather than the site root.
   Apps that need a server stay on Vercel, and their Live Demo links there: WeatherApp (private
-  API key) and SentinelSOC (Postgres API). `sentinelsoc/index.html` is now only a redirect to
-  the Vercel app, so old links keep working. WeatherApp's View Design opens the same Figma file on every screen.
+  API key) and SentinelSOC (Postgres API). WeatherApp's View Design opens the same Figma file on every screen.
 - **Navigation**: `$darkBlue` bar, brand left, links right from 1366px, menu button below that.
   Pinned to the top of the window. It slides away while scrolling down and returns as soon as the
   visitor scrolls up (4px is enough), so the menu is always one small scroll away. Always shown
