@@ -1900,6 +1900,95 @@ html {
     }
   }
 }
+// =============================================================================
+// Home hero on wide screens (1366px+): the job titles, a one-line intro and two buttons on the
+// left, the colour blocks on the right, centred as one group (vertically and horizontally) in
+// the band between the left and right decorations. Below 1366px the wrappers have no box of
+// their own and the intro and buttons are hidden, so the smaller layouts are unchanged.
+// =============================================================================
+:where(body.page-home) #container1 {
+  .hero-content,
+  .hero-text {
+    display: contents;
+  }
+  .hero-intro,
+  .hero-cta {
+    display: none;
+  }
+}
+@media (min-width: 1366px) {
+  :where(body.page-home) #container1 {
+    .hero-content {
+      --grid-scale: 1.1;
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      column-gap: clamp(2em, 4vw, 6em);
+      // 280px each side clears the decorations at the edges; never wider than 1280px
+      width: min(1280px, 100% - 560px);
+      // centres the group in the hero; the bottom padding keeps it clear of the scroll cue
+      margin-block: auto;
+      padding-bottom: 4em;
+    }
+    .hero-text {
+      display: block;
+    }
+    section#job-role {
+      left: 0;
+      transform: none;
+      margin-top: 0;
+      .job-roles {
+        font-size: clamp(22px, 1.75vw, 40px);
+        padding: 0.2em 0;
+      }
+    }
+    .hero-intro {
+      display: block;
+      max-width: 34em;
+      margin-top: 1.25em;
+      font-family: $font-sans;
+      font-size: clamp(1.05rem, 0.95vw, 1.35rem);
+      line-height: 1.6;
+      color: $white;
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1em;
+      margin-top: 2em;
+    }
+    // the blocks are drawn at 300 x 400 and scaled; the margin makes room for the scaled size
+    section#block-grid {
+      left: 0;
+      top: 0;
+      transform: scale(var(--grid-scale));
+      margin: calc((var(--grid-scale) - 1) * 200px) calc((var(--grid-scale) - 1) * 150px);
+    }
+    // thinner on the left, so the text has room: no line through the gold dots, and the dots
+    // move down to the lower-left corner
+    img#white-line {
+      display: none;
+    }
+    :is(img, svg)#gold-dots {
+      left: -120px;
+      top: 560px;
+    }
+  }
+}
+@media (min-width: 1920px) {
+  :where(body.page-home) #container1 .hero-content {
+    --grid-scale: 1.4;
+  }
+}
+
+// the scroll cue sits on a backing in the hero colour, so the decorations behind it never cross
+// the words or the arrow
+:where(body.page-home) #container1 section#scroll-indicator #scroll-indicator-div {
+  background: $mediumBlue;
+}
+
 :where(html) {
   scroll-behavior: smooth;
 }

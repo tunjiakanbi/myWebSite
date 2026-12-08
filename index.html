@@ -38,7 +38,7 @@
     <noscript><style>body{visibility:visible !important}</style></noscript>
     <!-- ?v= makes browsers fetch the new file instead of a cached copy. Change it (here and on
          the site's own scripts at the bottom of the page) whenever the CSS or JS changes. -->
-    <link rel="stylesheet" href="css/style.css?v=2026-12-08.2">
+    <link rel="stylesheet" href="css/style.css?v=2026-12-08.3">
     <link rel="icon" href="images/favicon-48.png" type="image/png" sizes="48x48">
     <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
     <link rel="manifest" href="/manifest.json">
@@ -85,12 +85,23 @@
     <main id="main">
     <h1 class="sr-only">Tunji Akanbi: UI/UX Designer, Front End Developer and Full Stack Developer</h1>
     <div id="container1">
+        <!-- On wide screens (1366px+) .hero-content lays out the titles, intro and buttons on the
+             left and the colour blocks on the right. Below that it has no box of its own
+             (display: contents), so the smaller layouts are unchanged. -->
+        <div class="hero-content">
+        <div class="hero-text">
         <!-- decorative: the hidden <h1> above already names these roles for screen readers -->
         <section id="job-role" aria-hidden="true">
             <p class="job-roles">UI/UX Designer</p>
             <p class="job-roles">Front End Developer</p>
             <p class="job-roles">Full Stack Developer</p>
         </section>
+        <p class="hero-intro">I design and build accessible, responsive web apps, from Figma design systems to React and TypeScript front ends with real back ends.</p>
+        <div class="hero-cta">
+            <a class="btn btn--fill" href="#selected-work">View Work</a>
+            <a class="btn" href="contact.html">Contact</a>
+        </div>
+        </div>
         <section id="block-grid">
             <div id="block-1"></div>
             <div id="block-2"></div>
@@ -105,6 +116,7 @@
             <div id="block-11"></div>
             <div id="block-12"></div>
         </section>
+        </div>
         <img src="images/torqoise-hatch.svg" alt="" aria-hidden="true" id="torqoise-hatch">
         <img src="images/white-dots.svg" alt="" aria-hidden="true" id="white-dots">
         <img src="images/white-dots.svg" alt="" aria-hidden="true" id="white-dots2">
@@ -426,14 +438,14 @@
     </footer>
     <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.6.0/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.6.0/ScrollTrigger.min.js"></script> -->
-    <script src="js/reveal-fallback.js?v=2026-12-08.2"></script>
-    <script src="js/design-links.js?v=2026-12-08.2"></script>
+    <script src="js/reveal-fallback.js?v=2026-12-08.3"></script>
+    <script src="js/design-links.js?v=2026-12-08.3"></script>
     <!-- GSAP 3.15.1, self-hosted (no CDN). ?v= busts old cached copies when the version changes. -->
     <script src="js/gsap.min.js?v=3.15.1"></script>
     <script src="js/ScrollTrigger.min.js?v=3.15.1"></script>
     <script src="js/SplitText.min.js?v=3.15.1"></script>
     <script src="js/DrawSVGPlugin.min.js?v=3.15.1"></script>
-    <script src="js/app.js?v=2026-12-08.2"></script>
+    <script src="js/app.js?v=2026-12-08.3"></script>
 </body>
 
 </html>
