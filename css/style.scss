@@ -1901,79 +1901,158 @@ html {
   }
 }
 // =============================================================================
-// Home hero on wide screens (1366px+): the job titles, a one-line intro and two buttons on the
-// left, the colour blocks on the right, centred as one group (vertically and horizontally) in
-// the band between the left and right decorations. Below 1366px the wrappers have no box of
-// their own and the intro and buttons are hidden, so the smaller layouts are unchanged.
+// Home hero: the job titles, a one-line intro and two buttons (View Work, Contact) above the colour
+// blocks, as one centred group, on every screen size. From 1600px wide the text and the blocks sit
+// side by side, still centred. The group is centred vertically in the hero; the hero can grow
+// taller than the screen if the group needs the room (short phones).
 // =============================================================================
 :where(body.page-home) #container1 {
-  .hero-content,
-  .hero-text {
-    display: contents;
+  height: auto;
+  min-height: calc(100svh - 70px);
+  .hero-content {
+    --grid-scale: 0.6;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25em;
+    width: 100%;
+    margin-block: auto;
+    // room at the bottom for the scroll cue
+    padding: 1.5em 1.25em 5.5em;
+    text-align: center;
   }
-  .hero-intro,
+  .hero-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  section#job-role {
+    left: 0;
+    top: 0;
+    transform: none;
+    margin-top: 0;
+    .job-roles {
+      text-align: center;
+      font-size: clamp(16px, 4.2vw, 22px);
+      padding: 0.2em 0;
+    }
+  }
+  .hero-intro {
+    max-width: 26em;
+    margin-top: 1em;
+    font-family: $font-sans;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: $white;
+  }
   .hero-cta {
-    display: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75em;
+    margin-top: 1.5em;
+  }
+  // the blocks are drawn at 300 x 400 and scaled; the margin gives the scaled size its room
+  section#block-grid {
+    left: 0;
+    top: 0;
+    transform: scale(var(--grid-scale));
+    margin: calc((var(--grid-scale) - 1) * 200px) calc((var(--grid-scale) - 1) * 150px);
   }
 }
-@media (min-width: 1366px) {
+@media (min-width: 576px) {
+  :where(body.page-home) #container1 .hero-content {
+    --grid-scale: 0.8;
+  }
+  :where(body.page-home) #container1 .hero-intro {
+    font-size: 1.1rem;
+  }
+}
+// tablets: the decorations on the left move down, below the text, and the large circle on the
+// right moves further out, so neither runs through the titles or the intro
+@media (min-width: 576px) and (max-width: 1023px) {
+  :where(body.page-home) #container1 {
+    :is(img, svg)#gold-dots {
+      top: 480px;
+      left: -60px;
+    }
+    :is(img, svg)#torqoise-hatch {
+      top: 560px;
+      left: 20px;
+    }
+    img#small-circles {
+      top: 470px;
+    }
+    img#white-line {
+      display: none;
+    }
+    svg#large-circles {
+      right: -420px;
+      translate: 100px 0;
+    }
+  }
+}
+@media (min-width: 1024px) {
   :where(body.page-home) #container1 {
     .hero-content {
-      --grid-scale: 1.1;
-      position: relative;
-      z-index: 2;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      align-items: center;
-      column-gap: clamp(2em, 4vw, 6em);
-      // 280px each side clears the decorations at the edges; never wider than 1280px
-      width: min(1280px, 100% - 560px);
-      // centres the group in the hero; the bottom padding keeps it clear of the scroll cue
-      margin-block: auto;
-      padding-bottom: 4em;
+      --grid-scale: 0.7;
+      padding: 1em 1.25em 4.5em;
     }
-    .hero-text {
-      display: block;
-    }
-    section#job-role {
-      left: 0;
-      transform: none;
-      margin-top: 0;
-      .job-roles {
-        font-size: clamp(22px, 1.75vw, 40px);
-        padding: 0.2em 0;
-      }
+    section#job-role .job-roles {
+      font-size: clamp(20px, 1.6vw, 26px);
     }
     .hero-intro {
-      display: block;
-      max-width: 34em;
-      margin-top: 1.25em;
-      font-family: $font-sans;
-      font-size: clamp(1.05rem, 0.95vw, 1.35rem);
-      line-height: 1.6;
-      color: $white;
+      max-width: 30em;
     }
-    .hero-cta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1em;
-      margin-top: 2em;
-    }
-    // the blocks are drawn at 300 x 400 and scaled; the margin makes room for the scaled size
-    section#block-grid {
-      left: 0;
-      top: 0;
-      transform: scale(var(--grid-scale));
-      margin: calc((var(--grid-scale) - 1) * 200px) calc((var(--grid-scale) - 1) * 150px);
-    }
-    // thinner on the left, so the text has room: no line through the gold dots, and the dots
-    // move down to the lower-left corner
+    // thinner on the left, so the text has room: no line through the gold dots, which move to
+    // the lower-left corner, and the large circle slides left so it frames the edge instead of
+    // running through the text
     img#white-line {
       display: none;
     }
     :is(img, svg)#gold-dots {
       left: -120px;
       top: 560px;
+    }
+    svg#large-circles2 {
+      left: min(-300px, 50% - 1250px);
+    }
+    // and the large circle on the right moves out, clear of the end of the intro
+    svg#large-circles {
+      translate: 170px 0;
+    }
+  }
+}
+// wide screens: text and blocks side by side, shrink-wrapped and centred as one group
+@media (min-width: 1600px) {
+  :where(body.page-home) #container1 {
+    .hero-content {
+      --grid-scale: 1.2;
+      flex-direction: row;
+      justify-content: center;
+      gap: clamp(3em, 4vw, 6em);
+      text-align: left;
+    }
+    .hero-text {
+      align-items: flex-start;
+    }
+    section#job-role .job-roles {
+      text-align: left;
+      font-size: clamp(26px, 1.75vw, 40px);
+    }
+    .hero-intro {
+      font-size: clamp(1.1rem, 0.95vw, 1.35rem);
+    }
+    .hero-cta {
+      justify-content: flex-start;
+    }
+    svg#large-circles2 {
+      left: min(-300px, 50% - 1500px);
+    }
+    svg#large-circles {
+      translate: none;
     }
   }
 }

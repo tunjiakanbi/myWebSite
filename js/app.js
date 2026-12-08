@@ -341,7 +341,7 @@ function heroIntro() {
         const split = SplitText.create(heading, { type: "words, chars", aria: "none" });
         tl.from(split.chars, { autoAlpha: 0, yPercent: 50, duration: 0.45, stagger: 0.02 }, "roles+=" + i * 0.28);
       });
-      //    then the intro line and the two buttons rise in (wide screens only: hidden below 1366px)
+      //    then the intro line and the two buttons rise in (every screen size)
       const heroExtras = gsap.utils.toArray(".hero-intro, .hero-cta .btn").filter(isShown);
       if (heroExtras.length) tl.from(heroExtras, { autoAlpha: 0, y: 16, duration: 0.5, stagger: 0.1 }, "roles+=0.95");
 
