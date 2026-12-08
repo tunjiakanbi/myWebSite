@@ -38,7 +38,7 @@
     <noscript><style>body{visibility:visible !important}</style></noscript>
     <!-- ?v= makes browsers fetch the new file instead of a cached copy. Change it (here and on
          the site's own scripts at the bottom of the page) whenever the CSS or JS changes. -->
-    <link rel="stylesheet" href="css/style.css?v=2026-12-07.1">
+    <link rel="stylesheet" href="css/style.css?v=2026-12-08.1">
     <link rel="icon" href="images/favicon-48.png" type="image/png" sizes="48x48">
     <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
     <link rel="manifest" href="/manifest.json">
@@ -263,6 +263,40 @@
         <img src="images/gold-hatch.svg" alt="" aria-hidden="true" id="gold-hatch4">
         <section class="proj-wrap">
             <section class="proj-details">
+                <h3>AuditPulse</h3>
+                <p class="proj-subtitle">IT Compliance &amp; Vendor-Risk Tracker</p>
+                <p class="proj-tech">React, TypeScript, Tailwind CSS, Supabase, Material 3, Figma</p>
+                <p class="proj-focus"><span class="proj-label">Focus Area</span> Material 3 Design Systems, Compliance Workflows &amp; Accessible Data UI</p>
+                <section class="project-content">
+                    <p class="proj-overview">Designed in Figma on Google's Material Design 3 and built in React and TypeScript, a workspace for tracking SOC 2, WCAG and ISO 27001 audits: compliance KPIs, due-date urgency, a filterable vendor table and a side sheet for checking controls and uploading audit evidence.</p>
+                    <div class="proj-highlights">
+                        <h4 class="proj-label">Engineering &amp; UI Highlights</h4>
+                        <ul>
+                            <li><strong>Material 3 Token System:</strong> Turned the Figma M3 colour, type and motion tokens into a Tailwind CSS theme with tonal surfaces instead of shadows, and light and dark modes that follow the device, can be switched, and never flash the wrong theme on load.</li>
+                            <li><strong>Live Data &amp; Evidence Uploads:</strong> Connected the workspace to Supabase Postgres and Storage, with optimistic updates that roll back if a change is rejected, PDF and Word evidence uploads, and dotLottie animations that play only at real milestones.</li>
+                            <li><strong>Adaptive, Accessible Layouts:</strong> Followed M3 window sizes with a navigation drawer, rail or bottom bar, a table or list, and a side sheet or full-screen dialog, built on native modal dialogs and checked with axe against WCAG 2.2 AA in both themes.</li>
+                        </ul>
+                    </div>
+                    <div class="proj-links">
+                        <a href="https://auditpulse-steel.vercel.app" target="_blank" rel="noopener" aria-label="Open the AuditPulse live demo (opens in a new tab)" class="btn btn--fill">Live Demo</a>
+                        <!-- opens the Figma prototype for the visitor's screen size (the app's own breakpoints): see js/design-links.js -->
+                        <a href="https://www.figma.com/proto/PJ8RS8RESgIR30VjJJhhpM/AuditPulse-%E2%80%94-Material-3-Design-System?node-id=14-6394&amp;page-id=61-2387&amp;starting-point-node-id=14-6394&amp;scaling=scale-down&amp;content-scaling=fixed" target="_blank" rel="noopener" aria-label="View the AuditPulse desktop design in Figma (opens in a new tab)" class="btn"
+                           data-phone-max="599" data-tablet-max="1199"
+                           data-href-tablet="https://www.figma.com/proto/PJ8RS8RESgIR30VjJJhhpM/AuditPulse-%E2%80%94-Material-3-Design-System?node-id=14-6713&amp;page-id=61-2388&amp;starting-point-node-id=14-6713&amp;scaling=scale-down&amp;content-scaling=fixed" data-label-tablet="View the AuditPulse tablet design in Figma (opens in a new tab)"
+                           data-href-phone="https://www.figma.com/proto/PJ8RS8RESgIR30VjJJhhpM/AuditPulse-%E2%80%94-Material-3-Design-System?node-id=14-6830&amp;page-id=61-2389&amp;starting-point-node-id=14-6830&amp;scaling=scale-down&amp;content-scaling=fixed" data-label-phone="View the AuditPulse phone design in Figma (opens in a new tab)">View Design</a>
+                        <a href="https://github.com/tunjiakanbi/auditpulse" target="_blank" rel="noopener" aria-label="View the AuditPulse source code on GitHub (opens in a new tab)" class="btn">View Code</a>
+                    </div>
+                </section>
+            </section>
+            <picture>
+                <source media="(min-width: 576px)" srcset="images/auditpulse-desktop.jpg" width="1600" height="1000" />
+                <img class="proj-img" src="images/auditpulse-mobile.jpg" width="638" height="1250" alt="AuditPulse: compliance KPIs, framework filters and a vendor table with due-date and status chips">
+            </picture>
+        </section>
+    </div>
+    <div id="container5" class="projects">
+        <section class="proj-wrap">
+            <section class="proj-details">
                 <h3>WeatherApp</h3>
                 <p class="proj-subtitle">Responsive Weather Dashboard</p>
                 <p class="proj-tech">React, Vite, Tailwind CSS, OpenWeather API, Figma</p>
@@ -290,7 +324,7 @@
             </picture>
         </section>
     </div>
-    <div id="container5" class="projects">
+    <div id="container6" class="projects">
         <section class="proj-wrap">
             <section class="proj-details">
                 <h3>GPT-3</h3>
@@ -316,7 +350,7 @@
             </picture>
         </section>
     </div>
-    <div id="container6" class="projects">
+    <div id="container7" class="projects">
         <section class="proj-wrap">
             <section class="proj-details">
                 <h3>Everyday Things</h3>
@@ -342,7 +376,7 @@
             </picture>
         </section>
     </div>
-    <div id="container7" class="projects">
+    <div id="container8" class="projects">
         <section class="proj-wrap">
             <section class="proj-details">
                 <h3>Jottly</h3>
@@ -392,14 +426,14 @@
     </footer>
     <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.6.0/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.6.0/ScrollTrigger.min.js"></script> -->
-    <script src="js/reveal-fallback.js?v=2026-12-07.1"></script>
-    <script src="js/design-links.js?v=2026-12-07.1"></script>
+    <script src="js/reveal-fallback.js?v=2026-12-08.1"></script>
+    <script src="js/design-links.js?v=2026-12-08.1"></script>
     <!-- GSAP 3.15.1, self-hosted (no CDN). ?v= busts old cached copies when the version changes. -->
     <script src="js/gsap.min.js?v=3.15.1"></script>
     <script src="js/ScrollTrigger.min.js?v=3.15.1"></script>
     <script src="js/SplitText.min.js?v=3.15.1"></script>
     <script src="js/DrawSVGPlugin.min.js?v=3.15.1"></script>
-    <script src="js/app.js?v=2026-12-07.1"></script>
+    <script src="js/app.js?v=2026-12-08.1"></script>
 </body>
 
 </html>

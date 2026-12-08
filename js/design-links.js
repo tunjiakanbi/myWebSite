@@ -1,7 +1,7 @@
 /*
  * Links that open a different page depending on the visitor's screen size.
  *
- * Used for the "View Design" buttons of SentinelSOC and dsgnkrft Studio, which open the Figma
+ * Used for the "View Design" buttons of dsgnkrft Studio, SentinelSOC and AuditPulse, which open the Figma
  * prototype that matches the screen they are viewed on. In the HTML, href and aria-label are the
  * desktop versions (so the link works even if this script does not run), and the phone and tablet
  * versions are data attributes:

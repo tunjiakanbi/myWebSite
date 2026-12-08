@@ -431,10 +431,11 @@ function heroIntro() {
 const SECTION_COLORS = [
   { section: "#container2.projects", from: "#64a7e9" }, // hero -> dsgnkrft Studio      ($seaBlue)
   { section: "#container3.projects", from: "#66d6d4" }, // dsgnkrft -> SentinelSOC      ($torqoise)
-  { section: "#container4.projects", from: "#66a293" }, // SentinelSOC -> WeatherApp    ($green)
-  { section: "#container5.projects", from: "#c4b900" }, // WeatherApp -> GPT-3          ($gold)
-  { section: "#container6.projects", from: "#64a7e9" }, // GPT-3 -> Everyday Things     ($seaBlue)
-  { section: "#container7.projects", from: "#66d6d4" }, // Everyday Things -> Jottly    ($torqoise)
+  { section: "#container4.projects", from: "#66a293" }, // SentinelSOC -> AuditPulse    ($green)
+  { section: "#container5.projects", from: "#c4b900" }, // AuditPulse -> WeatherApp     ($gold)
+  { section: "#container6.projects", from: "#64a7e9" }, // WeatherApp -> GPT-3          ($seaBlue)
+  { section: "#container7.projects", from: "#66d6d4" }, // GPT-3 -> Everyday Things     ($torqoise)
+  { section: "#container8.projects", from: "#66a293" }, // Everyday Things -> Jottly    ($green)
 ];
 const SECTION_COLOR_AT_TEXT = 0.65; // 0.65 = 65% changed when the text scrolls into view (raise for a quicker change)
 
