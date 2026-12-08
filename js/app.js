@@ -425,9 +425,11 @@ function heroIntro() {
 //   * "from" is the colour a section starts on. Sea blue, green, torqoise and gold keep the white,
 //     torqoise and gold text readable for the whole change; lime and white do not.
 //   * The change is tied to scroll (scrub). It starts when the section's top edge enters the
-//     bottom of the screen. It is timed so that the colour is always SECTION_COLOR_AT_TEXT of the
-//     way to its destination at the moment the section's text first appears - on every screen
-//     size, whatever the height of the project image - and it finishes a little further on.
+//     bottom of the screen and finishes when that edge has risen to SECTION_COLOR_END: the colour
+//     sweeps in as a bright band and settles just as the project's text fades in (REVEAL.start),
+//     so the text never appears on a background it clashes with.
+//     (It used to be timed to when the text appeared below the screenshot. Since the text moved
+//     above the screenshot, that distance became zero and the colour jumped straight to the end.)
 const SECTION_COLORS = [
   { section: "#container2.projects", from: "#64a7e9" }, // hero -> dsgnkrft Studio      ($seaBlue)
   { section: "#container3.projects", from: "#66d6d4" }, // dsgnkrft -> SentinelSOC      ($torqoise)
@@ -437,7 +439,8 @@ const SECTION_COLORS = [
   { section: "#container7.projects", from: "#66d6d4" }, // GPT-3 -> Everyday Things     ($torqoise)
   { section: "#container8.projects", from: "#66a293" }, // Everyday Things -> Jottly    ($green)
 ];
-const SECTION_COLOR_AT_TEXT = 0.65; // 0.65 = 65% changed when the text scrolls into view (raise for a quicker change)
+const SECTION_COLOR_END = "top 50%"; // the section's top edge halfway up the screen (raise the % for a quicker change)
+const SECTION_COLOR_SMOOTHING = 0.6;  // seconds the colour takes to catch up with the scrollbar
 
 function sectionColors() {
   const mm = gsap.matchMedia();
@@ -447,25 +450,19 @@ function sectionColors() {
     SECTION_COLORS.forEach(({ section, from }) => {
       const el = document.querySelector(section);
       if (!el) return;
-      const text = el.querySelector(".proj-details") || el;
       const to = getComputedStyle(el).backgroundColor;
       gsap.fromTo(
         el,
         { backgroundColor: from },
         {
           backgroundColor: to,
-          ease: "none",
+          ease: "sine.inOut", // eases in and out of the change rather than starting and stopping abruptly
           scrollTrigger: {
             id: "color",
             trigger: el,
             start: "clamp(top bottom)",
-            // distance from the section's top to its text, stretched so the text arrives at the
-            // chosen point of the change; never beyond the end of the page (the last section)
-            end: (self) => {
-              const toText = text.getBoundingClientRect().top - el.getBoundingClientRect().top;
-              return Math.min(self.start + toText / SECTION_COLOR_AT_TEXT, ScrollTrigger.maxScroll(window));
-            },
-            scrub: 0.3,
+            end: `clamp(${SECTION_COLOR_END})`, // clamp: the last section still finishes at the page end
+            scrub: SECTION_COLOR_SMOOTHING,
           },
         }
       );
@@ -570,7 +567,10 @@ function flushRules() {
 //   decorations beside the project (tall desktop screens) fill in dot by dot / stripe by stripe
 const REVEAL = {
   distance: 40, duration: 0.6, gap: 0.1,
-  start: "top 85%",      // text block: begins when its top is 15% up the screen
+  // text block: begins when its top is 40% up the screen. By then the section's arriving colour
+  // (sectionColors) is about 90% of the way to its own, so the torqoise, gold and white text is
+  // readable from the moment it appears (6.7:1 or better), never torqoise on torqoise.
+  start: "top 60%",
   // Each screenshot waits until this much of the image is showing, so its fade is seen. (It used
   // to start as soon as the project's top edge peeked in, and was over before the image was
   // properly on screen. Before that it waited until 20% up the screen and took 0.8s, which left a
