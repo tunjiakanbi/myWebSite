@@ -2382,3 +2382,105 @@ html.menu-instant nav *::after {
     align-self: start;
   }
 }
+
+:where(body.page-gallery) #container1 section#gallery section ul li a .cat-cover {
+  display: none;
+}
+:where(body.page-gallery) #container1 section#gallery section ul li a span.cat-name {
+  display: inline;
+  margin-left: 0;
+  color: inherit;
+}
+:where(body.page-gallery) #container1 section#gallery section ul li a span.cat-count {
+  display: block;
+  margin: 0.3em 0 0;
+  font-size: 0.85rem;
+  font-weight: 400;
+  text-transform: none;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+@media (min-width: 768px) {
+  :where(body.page-gallery) #container1 section#gallery section ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1em;
+    margin-top: 1.5em;
+  }
+  :where(body.page-gallery) #container1 section#gallery section ul li::after,
+  :where(body.page-gallery) #container1 section#gallery section ul li:first-child::before {
+    display: none;
+  }
+  :where(body.page-gallery) #container1 section#gallery section ul li a {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 0 0 0.9em;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 0.6em;
+    transition: border-color 250ms ease;
+  }
+  :where(body.page-gallery) #container1 section#gallery section ul li a .cat-cover {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16/10;
+    object-fit: cover;
+    margin-bottom: 0.8em;
+    transition: transform 400ms ease;
+  }
+  :where(body.page-gallery) #container1 section#gallery section ul li a span.cat-name,
+  :where(body.page-gallery) #container1 section#gallery section ul li a span.cat-count {
+    padding: 0 0.9em;
+  }
+  :where(body.page-gallery) #container1 section#gallery section ul li a span.cat-name {
+    display: block;
+  }
+  :where(body.page-gallery) #container1 section#gallery section ul li a:hover,
+  :where(body.page-gallery) #container1 section#gallery section ul li a:focus-visible {
+    border-color: #fff;
+  }
+  :where(body.page-gallery) #container1 section#gallery section ul li a:hover .cat-cover,
+  :where(body.page-gallery) #container1 section#gallery section ul li a:focus-visible .cat-cover {
+    transform: scale(1.04);
+  }
+}
+@media (min-width: 1024px) {
+  :where(body.page-gallery) #container1 {
+    height: auto;
+    min-height: calc(100dvh - 170px);
+    padding-block: 2.5em;
+  }
+  :where(body.page-gallery) #container1 section#gallery {
+    left: 0;
+    top: 0;
+    width: min(1120px, 100% - 4em);
+    margin-block: auto;
+    padding: 2em;
+  }
+  :where(body.page-gallery) #container1 section#gallery section#gallery-section {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 3em;
+    align-items: start;
+  }
+  :where(body.page-gallery) #container1 section#gallery section#gallery-section ul {
+    grid-column: 2;
+    grid-row: 1/span 2;
+    margin-top: 0;
+  }
+  :where(body.page-gallery) #container1 section#block-grid {
+    display: none;
+  }
+}
+@media (min-width: 2400px) {
+  :where(body.page-gallery) #container1 section#block-grid {
+    display: grid;
+    position: absolute;
+    left: calc(50% + 620px);
+    top: 50%;
+    translate: 0 -50%;
+  }
+}

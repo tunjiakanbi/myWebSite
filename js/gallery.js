@@ -211,6 +211,16 @@
     }
   }
 
+  // keep each category's count ("24 images", "8 videos") in step with what its panel holds
+  menuLinks.forEach(function (link) {
+    var count = link.querySelector(".cat-count");
+    var panel = display.querySelector('.box[data-category="' + link.getAttribute("data-category") + '"]');
+    if (!count || !panel) return;
+    var n = panel.querySelectorAll(".thumb-grid > li, .video-grid > li").length;
+    var videosOnly = panel.querySelector(".video-grid") && !panel.querySelector(".thumb-grid");
+    count.textContent = n + " " + (videosOnly ? (n === 1 ? "video" : "videos") : n === 1 ? "image" : "images");
+  });
+
   menuLinks.forEach(function (link) {
     link.addEventListener("click", function (e) {
       e.preventDefault();

@@ -2801,3 +2801,118 @@ html.menu-instant nav *::after {
     }
   }
 }
+
+// =============================================================================
+// Gallery: the category card. Every category shows its name and how many pieces it holds. From
+// 768px the four categories are tiles with a cover image (2 x 2); from 1024px the card is wider
+// and centred, with the intro on the left and the tiles on the right. Phones keep the list.
+// =============================================================================
+:where(body.page-gallery) #container1 section#gallery section ul li a {
+  .cat-cover {
+    display: none;
+  }
+  // the name's two words keep their colours (span:nth-child rules above); the wrapper itself has
+  // no colour or margin of its own
+  span.cat-name {
+    display: inline;
+    margin-left: 0;
+    color: inherit;
+  }
+  span.cat-count {
+    display: block;
+    margin: 0.3em 0 0;
+    font-size: 0.85rem;
+    font-weight: 400;
+    text-transform: none;
+    color: rgba($white, 0.75);
+  }
+}
+@media (min-width: 768px) {
+  :where(body.page-gallery) #container1 section#gallery section ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1em;
+    margin-top: 1.5em;
+    // tiles have their own outline, so the divider lines go
+    li::after,
+    li:first-child::before {
+      display: none;
+    }
+    li a {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      padding: 0 0 0.9em;
+      overflow: hidden;
+      border: 1px solid rgba($white, 0.35);
+      border-radius: 0.6em;
+      transition: border-color 250ms ease;
+      .cat-cover {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+        margin-bottom: 0.8em;
+        transition: transform 400ms ease;
+      }
+      span.cat-name,
+      span.cat-count {
+        padding: 0 0.9em;
+      }
+      span.cat-name {
+        display: block;
+      }
+    }
+    li a:hover,
+    li a:focus-visible {
+      border-color: $white;
+      .cat-cover {
+        transform: scale(1.04);
+      }
+    }
+  }
+}
+@media (min-width: 1024px) {
+  :where(body.page-gallery) #container1 {
+    // room above and below the card; the page grows rather than squeezing it under the nav
+    height: auto;
+    min-height: calc(100dvh - 170px);
+    padding-block: 2.5em;
+    section#gallery {
+      left: 0;
+      top: 0;
+      width: min(1120px, 100% - 4em);
+      margin-block: auto;
+      padding: 2em;
+      section#gallery-section {
+        display: grid;
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+        grid-template-rows: auto 1fr;
+        column-gap: 3em;
+        align-items: start;
+        ul {
+          grid-column: 2;
+          grid-row: 1 / span 2;
+          margin-top: 0;
+        }
+      }
+    }
+    // the colour blocks only fit beside the wider card on very wide screens
+    section#block-grid {
+      display: none;
+    }
+  }
+}
+// very wide screens (2400px+, the only width with room between the card and the right-hand
+// decorations): the colour blocks return, just to the right of the card (half its 1120px
+// width plus a gap from the centre), clear of the decorations at the right edge
+@media (min-width: 2400px) {
+  :where(body.page-gallery) #container1 section#block-grid {
+    display: grid;
+    position: absolute;
+    left: calc(50% + 620px);
+    top: 50%;
+    translate: 0 -50%;
+  }
+}
