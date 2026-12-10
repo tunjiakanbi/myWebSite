@@ -1730,7 +1730,6 @@ html {
     --grid-scale: 1.4;
   }
 }
-
 :where(body.page-home) #container1 section#scroll-indicator #scroll-indicator-div {
   background: #280078;
 }
@@ -2382,7 +2381,6 @@ html.menu-instant nav *::after {
     align-self: start;
   }
 }
-
 :where(body.page-gallery) #container1 section#gallery section ul li a .cat-cover {
   display: none;
 }
@@ -2426,7 +2424,8 @@ html.menu-instant nav *::after {
     width: 100%;
     height: auto;
     aspect-ratio: 16/10;
-    object-fit: cover;
+    -o-object-fit: cover;
+       object-fit: cover;
     margin-bottom: 0.8em;
     transition: transform 400ms ease;
   }
@@ -2463,7 +2462,8 @@ html.menu-instant nav *::after {
     display: grid;
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
     grid-template-rows: auto 1fr;
-    column-gap: 3em;
+    -moz-column-gap: 3em;
+         column-gap: 3em;
     align-items: start;
   }
   :where(body.page-gallery) #container1 section#gallery section#gallery-section ul {
