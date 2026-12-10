@@ -38,7 +38,7 @@
     <noscript><style>body{visibility:visible !important}</style></noscript>
     <!-- ?v= makes browsers fetch the new file instead of a cached copy. Change it (here and on
          the site's own scripts at the bottom of the page) whenever the CSS or JS changes. -->
-    <link rel="stylesheet" href="css/style.css?v=2026-12-09.1">
+    <link rel="stylesheet" href="css/style.css?v=2026-12-09.2">
     <link rel="icon" href="images/favicon-48.png" type="image/png" sizes="48x48">
     <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
     <link rel="manifest" href="/manifest.json">
@@ -203,6 +203,38 @@
         <img src="images/torqoise-hatch.svg" alt="" aria-hidden="true" id="torqoise-hatch3">
         <section id="cont0" class="proj-wrap">
             <section class="proj-details">
+                <h3>OpsDesk</h3>
+                <p class="proj-subtitle">Operations &amp; Customer Support Dashboard</p>
+                <p class="proj-tech">Next.js, TypeScript, Material UI, PostgreSQL, Prisma, Figma</p>
+                <p class="proj-focus"><span class="proj-label">Focus Area</span> Role-Based Workflows, Data-Dense UI &amp; Secure Server Logic</p>
+                <section class="project-content">
+                    <p class="proj-overview">Designed in Figma and built with Next.js and TypeScript, an internal dashboard where support staff manage orders, customers, refunds, support notes and an audit log, built around one rule: agents can refund up to $200, and anything larger needs a supervisor's approval.</p>
+                    <div class="proj-highlights">
+                        <h4 class="proj-label">Engineering &amp; UI Highlights</h4>
+                        <ul>
+                            <li><strong>Business Rules Enforced Twice:</strong> The refund wizard warns and switches to supervisor approval in the browser, while the API forces any over-limit agent refund to pending, in serializable transactions so simultaneous refunds can never exceed an order's total.</li>
+                            <li><strong>Secure Sessions &amp; Roles:</strong> Signed, httpOnly session cookies are checked before any page or API call runs, permissions always come from the stored role, and every change is written to the audit log in the same transaction.</li>
+                            <li><strong>Data-Dense, Accessible UI:</strong> Themed Material UI from the Figma tokens, with server-paged data grids, a slide-out order drawer, dark mode, a slide-out menu below 900px, and focus, labels and status text checked against WCAG 2.2 AA.</li>
+                        </ul>
+                    </div>
+                    <div class="proj-links">
+                        <a href="https://opsdesk-roan.vercel.app" target="_blank" rel="noopener" aria-label="Open the OpsDesk live demo (opens in a new tab)" class="btn btn--fill">Live Demo</a>
+                        <a href="https://www.figma.com/proto/G85oQFW3hbcKj5eL4d21x7/OpsDesk-%E2%80%94-Prototype?node-id=1-11212&amp;starting-point-node-id=1%3A11212&amp;scaling=min-zoom&amp;show-proto-sidebar=1" target="_blank" rel="noopener" aria-label="View the OpsDesk prototype in Figma (opens in a new tab)" class="btn">View Design</a>
+                        <a href="https://github.com/tunjiakanbi/opsdesk" target="_blank" rel="noopener" aria-label="View the OpsDesk source code on GitHub (opens in a new tab)" class="btn">View Code</a>
+                    </div>
+                </section>
+            </section>
+            <picture>
+                <source media="(min-width: 576px)" srcset="images/opsdesk-desktop.jpg" width="1440" height="900" />
+                <img class="proj-img" src="images/opsdesk-mobile.jpg" width="638" height="1250" alt="OpsDesk orders list: search, status and date filters, and orders with their customers, status and refunds">
+            </picture>
+        </section>
+    </div>
+    <div id="container3" class="projects">
+        <img src="images/torqoise-hatch.svg" alt="" aria-hidden="true" id="torqoise-hatch4">
+        <img src="images/gold-dots.svg" alt="" aria-hidden="true" id="gold-dots3">
+        <section id="cont1" class="proj-wrap">
+            <section class="proj-details">
                 <h3>dsgnkrft Studio</h3>
                 <p class="proj-subtitle">Apparel Mockup Customizer</p>
                 <p class="proj-tech">React, TypeScript, Tailwind CSS, Postgres, Vercel Blob, Figma</p>
@@ -233,11 +265,12 @@
                 <img class="proj-img" src="images/dsgnkrft-mobile.jpg" width="638" height="1250" alt="dsgnkrft Studio: a black tee with artwork in the print area, colour swatches and print specs">
             </picture>
         </section>
+        <!-- <img src="images/torqoise-hatch.svg" alt="" aria-hidden="true" id="torqoise-hatch3"> -->
     </div>
-    <div id="container3" class="projects">
-        <img src="images/torqoise-hatch.svg" alt="" aria-hidden="true" id="torqoise-hatch4">
-        <img src="images/gold-dots.svg" alt="" aria-hidden="true" id="gold-dots3">
-        <section id="cont1" class="proj-wrap">
+    <div id="container4" class="projects">
+        <img src="images/white-dots.svg" alt="" aria-hidden="true" id="white-dots5">
+        <img src="images/gold-hatch.svg" alt="" aria-hidden="true" id="gold-hatch4">
+        <section class="proj-wrap">
             <section class="proj-details">
                 <h3>SentinelSOC</h3>
                 <p class="proj-subtitle">SOC Alert Triage Console</p>
@@ -268,11 +301,8 @@
                 <img class="proj-img" src="images/sentinelsoc-mobile.jpg" width="638" height="1250" alt="SentinelSOC console: KPI cards, alert queue and investigation drawer">
             </picture>
         </section>
-        <!-- <img src="images/torqoise-hatch.svg" alt="" aria-hidden="true" id="torqoise-hatch3"> -->
     </div>
-    <div id="container4" class="projects">
-        <img src="images/white-dots.svg" alt="" aria-hidden="true" id="white-dots5">
-        <img src="images/gold-hatch.svg" alt="" aria-hidden="true" id="gold-hatch4">
+    <div id="container5" class="projects">
         <section class="proj-wrap">
             <section class="proj-details">
                 <h3>AuditPulse</h3>
@@ -306,7 +336,7 @@
             </picture>
         </section>
     </div>
-    <div id="container5" class="projects">
+    <div id="container6" class="projects">
         <section class="proj-wrap">
             <section class="proj-details">
                 <h3>WeatherApp</h3>
@@ -336,7 +366,7 @@
             </picture>
         </section>
     </div>
-    <div id="container6" class="projects">
+    <div id="container7" class="projects">
         <section class="proj-wrap">
             <section class="proj-details">
                 <h3>GPT-3</h3>
@@ -362,7 +392,7 @@
             </picture>
         </section>
     </div>
-    <div id="container7" class="projects">
+    <div id="container8" class="projects">
         <section class="proj-wrap">
             <section class="proj-details">
                 <h3>Everyday Things</h3>
@@ -388,7 +418,7 @@
             </picture>
         </section>
     </div>
-    <div id="container8" class="projects">
+    <div id="container9" class="projects">
         <section class="proj-wrap">
             <section class="proj-details">
                 <h3>Jottly</h3>
@@ -438,14 +468,14 @@
     </footer>
     <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.6.0/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.6.0/ScrollTrigger.min.js"></script> -->
-    <script src="js/reveal-fallback.js?v=2026-12-09.1"></script>
-    <script src="js/design-links.js?v=2026-12-09.1"></script>
+    <script src="js/reveal-fallback.js?v=2026-12-09.2"></script>
+    <script src="js/design-links.js?v=2026-12-09.2"></script>
     <!-- GSAP 3.15.1, self-hosted (no CDN). ?v= busts old cached copies when the version changes. -->
     <script src="js/gsap.min.js?v=3.15.1"></script>
     <script src="js/ScrollTrigger.min.js?v=3.15.1"></script>
     <script src="js/SplitText.min.js?v=3.15.1"></script>
     <script src="js/DrawSVGPlugin.min.js?v=3.15.1"></script>
-    <script src="js/app.js?v=2026-12-09.1"></script>
+    <script src="js/app.js?v=2026-12-09.2"></script>
 </body>
 
 </html>

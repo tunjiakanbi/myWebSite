@@ -434,13 +434,14 @@ function heroIntro() {
 //     (It used to be timed to when the text appeared below the screenshot. Since the text moved
 //     above the screenshot, that distance became zero and the colour jumped straight to the end.)
 const SECTION_COLORS = [
-  { section: "#container2.projects", from: "#64a7e9" }, // hero -> dsgnkrft Studio      ($seaBlue)
-  { section: "#container3.projects", from: "#66d6d4" }, // dsgnkrft -> SentinelSOC      ($torqoise)
-  { section: "#container4.projects", from: "#66a293" }, // SentinelSOC -> AuditPulse    ($green)
-  { section: "#container5.projects", from: "#c4b900" }, // AuditPulse -> WeatherApp     ($gold)
-  { section: "#container6.projects", from: "#64a7e9" }, // WeatherApp -> GPT-3          ($seaBlue)
-  { section: "#container7.projects", from: "#66d6d4" }, // GPT-3 -> Everyday Things     ($torqoise)
-  { section: "#container8.projects", from: "#66a293" }, // Everyday Things -> Jottly    ($green)
+  { section: "#container2.projects", from: "#64a7e9" }, // hero -> OpsDesk              ($seaBlue)
+  { section: "#container3.projects", from: "#66d6d4" }, // OpsDesk -> dsgnkrft Studio   ($torqoise)
+  { section: "#container4.projects", from: "#66a293" }, // dsgnkrft -> SentinelSOC      ($green)
+  { section: "#container5.projects", from: "#c4b900" }, // SentinelSOC -> AuditPulse    ($gold)
+  { section: "#container6.projects", from: "#64a7e9" }, // AuditPulse -> WeatherApp     ($seaBlue)
+  { section: "#container7.projects", from: "#66d6d4" }, // WeatherApp -> GPT-3          ($torqoise)
+  { section: "#container8.projects", from: "#66a293" }, // GPT-3 -> Everyday Things     ($green)
+  { section: "#container9.projects", from: "#c4b900" }, // Everyday Things -> Jottly    ($gold)
 ];
 const SECTION_COLOR_END = "top 50%"; // the section's top edge halfway up the screen (raise the % for a quicker change)
 const SECTION_COLOR_SMOOTHING = 0.6;  // seconds the colour takes to catch up with the scrollbar

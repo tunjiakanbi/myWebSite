@@ -124,14 +124,14 @@ Depth comes from the darker surface colour on the lighter ground.
   to the bottom of the last line's letters (`flushRules` in `js/app.js` checks whether the last
   line has letters that hang below the baseline).
 - **Projects (home)**: under the heading "Selected Work" (an h2, gold Pirulen with a torqoise rule,
-  like the About heading). dsgnkrft Studio, SentinelSOC, AuditPulse, WeatherApp, GPT-3, Everyday Things, Jottly, in that order
+  like the About heading). OpsDesk, dsgnkrft Studio, SentinelSOC, AuditPulse, WeatherApp, GPT-3, Everyday Things, Jottly, in that order
   (most complex first).
   Each project shows its text first (title h3, subtitle, technologies, focus area, overview,
   highlights, buttons), then its screenshot, which has a soft shadow. On desktop a white divider
   under the screenshot separates one project from the next. The decorations beside a project
   are placed from the section's bottom edge, so they stay beside the screenshot.
   Each section's decorations and arriving scroll colour belong to its position (`#container2` to
-  `#container8`), not to the project, so reordering projects means moving only the content.
+  `#container9`), not to the project, so reordering projects means moving only the content.
   A project with several links (SentinelSOC, WeatherApp) has a row of buttons: the main action filled
   (`.btn--fill`), the rest outlined. An optional short italic lime note (`.proj-note`) can sit
   above them; none is used at the moment.
@@ -144,8 +144,8 @@ Depth comes from the darker surface colour on the lighter ground.
 - **Hosted demos**: static builds live in their own folder (`gpt-3-build/`). A Vite build must
   use `base: './'` so its files load from that folder rather than the site root.
   Apps that need a server stay on Vercel, and their Live Demo links there: WeatherApp (private
-  API key), SentinelSOC (Postgres API), dsgnkrft Studio (Postgres and Vercel Blob) and
-  AuditPulse (Supabase).
+  API key), SentinelSOC (Postgres API), dsgnkrft Studio (Postgres and Vercel Blob),
+  AuditPulse (Supabase) and OpsDesk (Next.js, Postgres and Prisma).
   WeatherApp's View Design opens the same Figma file on every screen.
 - **Navigation**: `$darkBlue` bar, brand left, links right from 1366px, menu button below that.
   Pinned to the top of the window. It slides away while scrolling down and returns as soon as the
